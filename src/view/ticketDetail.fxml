@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="605.0" prefWidth="917.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TicketDetailController">
+   <children>
+      <GridPane layoutX="24.0" layoutY="31.0" prefHeight="486.0" prefWidth="335.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="139.20000610351562" minWidth="10.0" prefWidth="114.39999389648438" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="220.40000610351564" minWidth="10.0" prefWidth="220.40000610351564" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="TOP" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="250.0" minHeight="10.0" prefHeight="250.0" valignment="TOP" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label prefHeight="18.0" prefWidth="46.0" text="Title :" GridPane.rowIndex="1" />
+            <Label prefHeight="18.0" prefWidth="46.0" text="Type :" GridPane.rowIndex="2" />
+            <Label text="Status :" GridPane.rowIndex="3" />
+            <Label text="Priority : " GridPane.rowIndex="6" />
+            <ComboBox fx:id="statusCmb" prefHeight="26.0" prefWidth="225.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <ComboBox fx:id="priorityCmb" editable="true" prefHeight="26.0" prefWidth="227.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <Label alignment="TOP_LEFT" text="Description :" GridPane.rowIndex="7" />
+            <TextArea fx:id="descriptionTxt" prefHeight="250.0" prefWidth="198.0" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <TextField fx:id="titleTxt" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="typeTxt" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label text="Id" />
+            <TextField fx:id="idTxt" editable="false" GridPane.columnIndex="1" />
+            <Label prefHeight="18.0" prefWidth="98.0" text="Created at :" GridPane.rowIndex="4" />
+            <Label prefHeight="18.0" prefWidth="91.0" text="Updated at :" GridPane.rowIndex="5" />
+            <DatePicker fx:id="createDPicker" prefHeight="26.0" prefWidth="225.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <DatePicker fx:id="updateDPicker" prefHeight="26.0" prefWidth="225.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+         </children>
+      </GridPane>
+      <HBox layoutX="139.0" layoutY="529.0" prefHeight="50.0" prefWidth="220.0">
+         <children>
+            <Button fx:id="newTicketSaveBtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="95.0" text="New Ticket">
+               <HBox.margin>
+                  <Insets top="15.0" />
+               </HBox.margin>
+            </Button>
+            <Button fx:id="deleteBtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="95.0" text="Delete">
+               <HBox.margin>
+                  <Insets left="30.0" top="15.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+      <TableView fx:id="responseTbl" layoutX="393.0" layoutY="55.0" prefHeight="355.0" prefWidth="488.0">
+        <columns>
+          <TableColumn fx:id="respondedAtCln" prefWidth="111.199951171875" text="Responded at" />
+          <TableColumn fx:id="responderCln" prefWidth="106.40005493164062" text="Responder" />
+            <TableColumn fx:id="messageCln" prefWidth="271.99993896484375" text="Message" />
+        </columns>
+      </TableView>
+      <Label layoutX="412.0" layoutY="29.0" prefHeight="17.0" prefWidth="154.0" text="Recieved responses:" />
+      <Label layoutX="398.0" layoutY="418.0" text="Write new message on this ticket :" />
+      <TextArea fx:id="messageTxt" layoutX="398.0" layoutY="444.0" prefHeight="119.0" prefWidth="417.0" />
+      <Button fx:id="submitBtn" layoutX="827.0" layoutY="529.0" mnemonicParsing="false" text="Submit" />
+   </children>
+</Pane>

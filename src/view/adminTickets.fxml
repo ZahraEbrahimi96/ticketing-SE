@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="545.0" prefWidth="926.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AdminTicketsController">
+   <children>
+      <TableView fx:id="ticketTbl" layoutX="16.0" layoutY="69.0" prefHeight="461.0" prefWidth="895.0">
+        <columns>
+          <TableColumn fx:id="idCln" prefWidth="29.600006103515625" text="Id" />
+          <TableColumn fx:id="titleCln" prefWidth="76.00003051757812" text="Title" />
+            <TableColumn fx:id="typeCln" prefWidth="73.5999984741211" text="Type" />
+            <TableColumn fx:id="statusCln" prefWidth="80.79998779296875" text="Status" />
+            <TableColumn fx:id="priorityCln" prefWidth="75.20001220703125" text="Priority" />
+            <TableColumn fx:id="createdAtCln" prefWidth="133.5999755859375" text="Created At" />
+            <TableColumn fx:id="updatedAtCln" prefWidth="104.0" text="Updated At" />
+            <TableColumn fx:id="creatorCln" prefWidth="100.0" text="Creator" />
+            <TableColumn fx:id="descriptionCln" prefWidth="218.39996337890625" text="Description" />
+        </columns>
+      </TableView>
+      <Label layoutX="24.0" layoutY="23.0" prefHeight="17.0" prefWidth="111.0" text="Search by title :" />
+      <TextField fx:id="FByTitleTxt" layoutX="135.0" layoutY="19.0" prefHeight="25.0" prefWidth="79.0" />
+      <Label layoutX="233.0" layoutY="23.0" prefHeight="17.0" prefWidth="134.0" text="Search by creator : " />
+      <TextField fx:id="FByCreatorTxt" layoutX="367.0" layoutY="19.0" prefHeight="25.0" prefWidth="79.0" />
+      <Label layoutX="464.0" layoutY="23.0" prefHeight="17.0" prefWidth="148.0" text="Search by Supporter : " />
+      <TextField fx:id="FBySupporterTxt" layoutX="612.0" layoutY="19.0" prefHeight="25.0" prefWidth="79.0" />
+      <MenuButton fx:id="filterMBtn" layoutX="812.0" layoutY="19.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="93.0" text="Filter By">
+        <items>
+          <MenuItem fx:id="fAllMItem" mnemonicParsing="false" text="Find all" />
+          <MenuItem fx:id="priorityMItem" mnemonicParsing="false" text="High priority &amp; In progress" />
+            <MenuItem fx:id="pendingMItem" mnemonicParsing="false" text="Pending " />
+            <MenuItem fx:id="closedMItem" mnemonicParsing="false" text="Closed" />
+            <MenuItem fx:id="resolvedMItem" mnemonicParsing="false" text="Resolved" />
+            <MenuItem fx:id="unansweredMItem" mnemonicParsing="false" text="unanswered" />
+        </items>
+      </MenuButton>
+   </children>
+</Pane>
